@@ -1,0 +1,38 @@
+name: Addition Application CI
+
+# Trigger the workflow when code is pushed
+# or a Pull Request is created.
+
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+    branches: [main]
+
+jobs:
+
+  test-and-build:
+
+    # GitHub provides an Ubuntu virtual machine
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Step 1: Download source code
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      # Step 2: Install Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Step 3: Execute test cases
+      - name: Run application tests
+        run: python -m unittest -v
+
+      # Step 4: Build Docker image
+      - name: Build Docker image
+        run: docker build -t python-addition .
